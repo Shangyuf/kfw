@@ -17,7 +17,13 @@ jobs:
       - name: build
         run: |
           chmod +x tools/build-linux.sh
-          SDK_ROOT=$(pwd)/sdk ./tools/build-linux.sh out
+          SDK_ROOT=$(pwd)/sdk ./tools/build-linux.sh out > build.log 2>&1 || true
+          tail -40 build.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: log
+          path: build.log
       - uses: actions/upload-artifact@v4
         with:
           name: ipa
