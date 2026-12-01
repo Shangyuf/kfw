@@ -12,7 +12,7 @@ THEOS_SDKS="${THEOS_SDKS:-}"
 # 找 SDK：按版本号排序取最新
 SDK=$(ls -d "$SDK_ROOT"/*/iPhoneOS*.sdk "$SDK_ROOT"/iPhoneOS*.sdk \
              "$THEOS_SDKS"/*/iPhoneOS*.sdk "$THEOS_SDKS"/iPhoneOS*.sdk 2>/dev/null \
-      | sort -V | tail -1)
+      | sort -V | tail -1 || true)
 if [ -z "$SDK" ]; then
     echo "找不到 iPhoneOS SDK" >&2
     exit 1
