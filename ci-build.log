@@ -1,0 +1,120 @@
++ set -euo pipefail
++++ dirname tools/build-linux.sh
+++ cd tools/..
+++ pwd
++ ROOT=/home/runner/work/kfw/kfw
++ OUT_NAME=out
++ SDK_ROOT=/home/runner/work/kfw/kfw/sdk
++ THEOS_SDKS=
+++ sort -V
+++ tail -1
+++ ls -d /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS10.3.sdk /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS11.4.sdk /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS12.4.sdk /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS13.7.sdk /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS14.5.sdk /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS15.6.sdk /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS9.3.sdk '/home/runner/work/kfw/kfw/sdk/iPhoneOS*.sdk' '/*/iPhoneOS*.sdk' '/iPhoneOS*.sdk'
+++ true
++ SDK=/home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk
++ '[' -z /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk ']'
++ echo 'SDK: /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk'
+SDK: /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk
++ TARGET='-target arm64-apple-ios15.0'
++ COMMON='-target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything'
++ WORK=/home/runner/work/kfw/kfw/build
++ rm -rf /home/runner/work/kfw/kfw/build
++ mkdir -p /home/runner/work/kfw/kfw/build
++ OBJS=()
++ for f in "$ROOT"/kfw/src/*.c
+++ basename /home/runner/work/kfw/kfw/kfw/src/abi
++ o=/home/runner/work/kfw/kfw/build/kfw_abi.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fPIC -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/kfw/src/abi.c -o /home/runner/work/kfw/kfw/build/kfw_abi.o
++ OBJS+=("$o")
++ for f in "$ROOT"/kfw/src/*.c
+++ basename /home/runner/work/kfw/kfw/kfw/src/backend
++ o=/home/runner/work/kfw/kfw/build/kfw_backend.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fPIC -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/kfw/src/backend.c -o /home/runner/work/kfw/kfw/build/kfw_backend.o
++ OBJS+=("$o")
++ for f in "$ROOT"/kfw/src/*.c
+++ basename /home/runner/work/kfw/kfw/kfw/src/entry
++ o=/home/runner/work/kfw/kfw/build/kfw_entry.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fPIC -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/kfw/src/entry.c -o /home/runner/work/kfw/kfw/build/kfw_entry.o
++ OBJS+=("$o")
++ for f in "$ROOT"/kfw/src/*.c
+++ basename /home/runner/work/kfw/kfw/kfw/src/kfw
++ o=/home/runner/work/kfw/kfw/build/kfw_kfw.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fPIC -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/kfw/src/kfw.c -o /home/runner/work/kfw/kfw/build/kfw_kfw.o
++ OBJS+=("$o")
++ for f in "$ROOT"/kfw/src/*.c
+++ basename /home/runner/work/kfw/kfw/kfw/src/klog
++ o=/home/runner/work/kfw/kfw/build/kfw_klog.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fPIC -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/kfw/src/klog.c -o /home/runner/work/kfw/kfw/build/kfw_klog.o
++ OBJS+=("$o")
++ for f in "$ROOT"/kfw/src/*.c
+++ basename /home/runner/work/kfw/kfw/kfw/src/krw
++ o=/home/runner/work/kfw/kfw/build/kfw_krw.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fPIC -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/kfw/src/krw.c -o /home/runner/work/kfw/kfw/build/kfw_krw.o
++ OBJS+=("$o")
++ for f in "$ROOT"/kfw/src/*.c
+++ basename /home/runner/work/kfw/kfw/kfw/src/kutils
++ o=/home/runner/work/kfw/kfw/build/kfw_kutils.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fPIC -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/kfw/src/kutils.c -o /home/runner/work/kfw/kfw/build/kfw_kutils.o
++ OBJS+=("$o")
++ for f in "$ROOT"/kfw/src/*.c
+++ basename /home/runner/work/kfw/kfw/kfw/src/offs
++ o=/home/runner/work/kfw/kfw/build/kfw_offs.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fPIC -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/kfw/src/offs.c -o /home/runner/work/kfw/kfw/build/kfw_offs.o
++ OBJS+=("$o")
++ for f in "$ROOT"/kfw/src/*.c
+++ basename /home/runner/work/kfw/kfw/kfw/src/pf
++ o=/home/runner/work/kfw/kfw/build/kfw_pf.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fPIC -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/kfw/src/pf.c -o /home/runner/work/kfw/kfw/build/kfw_pf.o
++ OBJS+=("$o")
++ for f in "$ROOT"/kfw/src/*.c
+++ basename /home/runner/work/kfw/kfw/kfw/src/physrw
++ o=/home/runner/work/kfw/kfw/build/kfw_physrw.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fPIC -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/kfw/src/physrw.c -o /home/runner/work/kfw/kfw/build/kfw_physrw.o
++ OBJS+=("$o")
++ for f in "$ROOT"/kfw/src/*.c
+++ basename /home/runner/work/kfw/kfw/kfw/src/pmap
++ o=/home/runner/work/kfw/kfw/build/kfw_pmap.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fPIC -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/kfw/src/pmap.c -o /home/runner/work/kfw/kfw/build/kfw_pmap.o
++ OBJS+=("$o")
++ for f in "$ROOT"/kfw/src/*.c
+++ basename /home/runner/work/kfw/kfw/kfw/src/pmap_write
++ o=/home/runner/work/kfw/kfw/build/kfw_pmap_write.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fPIC -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/kfw/src/pmap_write.c -o /home/runner/work/kfw/kfw/build/kfw_pmap_write.o
++ OBJS+=("$o")
++ for f in "$ROOT"/kfw/src/*.c
+++ basename /home/runner/work/kfw/kfw/kfw/src/priv
++ o=/home/runner/work/kfw/kfw/build/kfw_priv.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fPIC -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/kfw/src/priv.c -o /home/runner/work/kfw/kfw/build/kfw_priv.o
++ OBJS+=("$o")
++ for f in "$ROOT"/kfw/src/*.c
+++ basename /home/runner/work/kfw/kfw/kfw/src/process
++ o=/home/runner/work/kfw/kfw/build/kfw_process.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fPIC -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/kfw/src/process.c -o /home/runner/work/kfw/kfw/build/kfw_process.o
++ OBJS+=("$o")
++ for f in "$ROOT"/kfw/src/*.c
+++ basename /home/runner/work/kfw/kfw/kfw/src/rcall
++ o=/home/runner/work/kfw/kfw/build/kfw_rcall.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fPIC -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/kfw/src/rcall.c -o /home/runner/work/kfw/kfw/build/kfw_rcall.o
++ OBJS+=("$o")
++ for f in "$ROOT"/kfw/src/*.c
+++ basename /home/runner/work/kfw/kfw/kfw/src/rcall_img
++ o=/home/runner/work/kfw/kfw/build/kfw_rcall_img.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fPIC -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/kfw/src/rcall_img.c -o /home/runner/work/kfw/kfw/build/kfw_rcall_img.o
++ OBJS+=("$o")
++ for f in "$ROOT"/kfw/src/*.c
+++ basename /home/runner/work/kfw/kfw/kfw/src/sock
++ o=/home/runner/work/kfw/kfw/build/kfw_sock.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fPIC -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/kfw/src/sock.c -o /home/runner/work/kfw/kfw/build/kfw_sock.o
++ OBJS+=("$o")
++ for f in "$ROOT"/kfw/src/*.c
+++ basename /home/runner/work/kfw/kfw/kfw/src/trie
++ o=/home/runner/work/kfw/kfw/build/kfw_trie.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fPIC -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/kfw/src/trie.c -o /home/runner/work/kfw/kfw/build/kfw_trie.o
++ OBJS+=("$o")
++ for f in "$ROOT"/kfw/vendor/*.m
+++ basename /home/runner/work/kfw/kfw/kfw/vendor/ds_exploit
++ o=/home/runner/work/kfw/kfw/build/ds_ds_exploit.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fno-objc-arc -I/home/runner/work/kfw/kfw/kfw/vendor -c /home/runner/work/kfw/kfw/kfw/vendor/ds_exploit.m -o /home/runner/work/kfw/kfw/build/ds_ds_exploit.o
+/home/runner/work/kfw/kfw/kfw/vendor/ds_exploit.m:6:10: fatal error: 'sys/fileport.h' file not found
+    6 | #include <sys/fileport.h>
+      |          ^~~~~~~~~~~~~~~~
+1 error generated.
