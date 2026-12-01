@@ -49,13 +49,15 @@ clang $COMMON -fuse-ld=lld -o "$BIN" "${OBJS[@]}" \
     -framework UIKit -framework Foundation -framework IOKit -framework IOSurface \
     -Wl,-undefined,dynamic_lookup
 
-NM=$(command -v llvm-nm || command -v nm || true)
+# 链接后自检：直接在二进制里找符号名（Mach-O 带下划线前缀，不依赖外部 nm）
 for sym in ds_run ds_kernel_base ds_kread_buf ds_kwrite_buf kfw_start; do
-    if [ -n "$NM" ] && ! $NM -g "$BIN" 2>/dev/null | grep -q "_$sym\$"; then
+    if ! grep -aq "_$sym" "$BIN"; then
         echo "链接后缺符号: $sym（vendor 没编进来？）" >&2
         exit 1
     fi
 done
+echo "符号自检通过"
+file "$BIN" || true
 
 if command -v ldid >/dev/null 2>&1; then
     ldid -S "$BIN" || true
