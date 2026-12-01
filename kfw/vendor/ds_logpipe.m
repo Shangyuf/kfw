@@ -4,9 +4,16 @@
 #include <pthread.h>
 
 /* 把 stdout/stderr 接到一个管道，逐行转进 App 日志页。
- * ds_exploit.m 全程 printf，接不上就什么也看不见。 */
+ * ds_exploit.m 全程 printf，接不上就什么也看不见。
+ *
+ * 注意：这里不能走 app_log，它内部 NSLog 写 stderr，
+ * 而 stderr 已被接到本管道，会自激成无限循环。
+ * 所以直接拿 LogStore 追加。 */
 
-void app_log(NSString *fmt, ...);
+@interface LogStore : NSObject
++ (instancetype)shared;
+- (void)append:(NSString *)line level:(int)level;
+@end
 
 static int g_r;
 static pthread_t g_th;
@@ -29,7 +36,8 @@ static void *pump(void *arg)
             if (ch == '\n' || n >= sizeof(line) - 1) {
                 line[n] = 0;
                 if (n) {
-                    app_log(@"[ds] %s", line);
+                    NSString *s = [[NSString alloc] initWithFormat:@"[ds] %s", line];
+                    [[LogStore shared] append:s level:0];
                     [pool drain];
                     pool = [NSAutoreleasePool new];
                 }
