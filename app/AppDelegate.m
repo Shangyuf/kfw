@@ -11,12 +11,8 @@
     UINavigationController *n1 = [[UINavigationController alloc] initWithRootViewController:s];
     UINavigationController *n2 = [[UINavigationController alloc] initWithRootViewController:l];
 
-    n1.tabBarItem = [[UITabBarItem alloc] initWithTitle:@"设置"
-                                                  image:[UIImage systemImageNamed:@"gearshape"]
-                                                    tag:0];
-    n2.tabBarItem = [[UITabBarItem alloc] initWithTitle:@"日志"
-                                                  image:[UIImage systemImageNamed:@"terminal"]
-                                                    tag:1];
+    n1.tabBarItem = [[UITabBarItem alloc] initWithTitle:@"设置" image:nil tag:0];
+    n2.tabBarItem = [[UITabBarItem alloc] initWithTitle:@"日志" image:nil tag:1];
     self.viewControllers = @[ n1, n2 ];
     self.tabBar.backgroundColor = [UIColor colorWithWhite:0.08 alpha:1];
 }
