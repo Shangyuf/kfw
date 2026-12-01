@@ -6,7 +6,7 @@
 /* 把 stdout/stderr 接到一个管道，逐行转进 App 日志页。
  * ds_exploit.m 全程 printf，接不上就什么也看不见。 */
 
-void app_log(void *fmt, ...);
+void app_log(NSString *fmt, ...);
 
 static int g_r;
 static pthread_t g_th;
@@ -17,6 +17,7 @@ static void *pump(void *arg)
     char buf[512];
     char line[600];
     size_t n = 0;
+    NSAutoreleasePool *pool = [NSAutoreleasePool new];
 
     for (;;) {
         ssize_t r = read(g_r, buf, sizeof(buf));
@@ -28,7 +29,9 @@ static void *pump(void *arg)
             if (ch == '\n' || n >= sizeof(line) - 1) {
                 line[n] = 0;
                 if (n) {
-                    app_log((void *)"@[ds] %s", line);
+                    app_log(@"[ds] %s", line);
+                    [pool drain];
+                    pool = [NSAutoreleasePool new];
                 }
                 n = 0;
             } else {
@@ -36,6 +39,7 @@ static void *pump(void *arg)
             }
         }
     }
+    [pool drain];
     return NULL;
 }
 
