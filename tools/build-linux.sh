@@ -9,15 +9,10 @@ SDK_ROOT="${SDK_ROOT:-$ROOT/sdk}"
 THEOS_SDKS="${THEOS_SDKS:-}"
 
 # 找 SDK
-# 找 SDK：取版本号最高的一个
-SDK=""
-for d in "$SDK_ROOT"/iPhoneOS*.sdk "$SDK_ROOT"/*/iPhoneOS*.sdk \
-         "$THEOS_SDKS"/iPhoneOS*.sdk "$THEOS_SDKS"/*/iPhoneOS*.sdk; do
-    [ -d "$d" ] || continue
-    if [ -z "$SDK" ] || [[ "$d" > "$SDK" ]]; then
-        SDK="$d"
-    fi
-done
+# 找 SDK：按版本号排序取最新
+SDK=$(ls -d "$SDK_ROOT"/*/iPhoneOS*.sdk "$SDK_ROOT"/iPhoneOS*.sdk \
+             "$THEOS_SDKS"/*/iPhoneOS*.sdk "$THEOS_SDKS"/iPhoneOS*.sdk 2>/dev/null \
+      | sort -V | tail -1)
 if [ -z "$SDK" ]; then
     echo "找不到 iPhoneOS SDK" >&2
     exit 1
