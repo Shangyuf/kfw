@@ -120,6 +120,11 @@ SDK: /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk
 + o=/home/runner/work/kfw/kfw/build/ds_ds_exploit.o
 + clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fno-objc-arc -I/home/runner/work/kfw/kfw/kfw/vendor -c /home/runner/work/kfw/kfw/kfw/vendor/ds_exploit.m -o /home/runner/work/kfw/kfw/build/ds_ds_exploit.o
 + OBJS+=("$o")
++ for f in "$ROOT"/kfw/vendor/*.m
+++ basename /home/runner/work/kfw/kfw/kfw/vendor/ds_logpipe
++ o=/home/runner/work/kfw/kfw/build/ds_ds_logpipe.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fno-objc-arc -I/home/runner/work/kfw/kfw/kfw/vendor -c /home/runner/work/kfw/kfw/kfw/vendor/ds_logpipe.m -o /home/runner/work/kfw/kfw/build/ds_ds_logpipe.o
++ OBJS+=("$o")
 + APP=/home/runner/work/kfw/kfw/build/Payload/kfwshell.app
 + mkdir -p /home/runner/work/kfw/kfw/build/Payload/kfwshell.app
 + cp -R /home/runner/work/kfw/kfw/host/kfwshell/. /home/runner/work/kfw/kfw/build/Payload/kfwshell.app/
@@ -149,7 +154,7 @@ SDK: /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk
 + o=/home/runner/work/kfw/kfw/build/app_main.o
 + clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fobjc-arc -I/home/runner/work/kfw/kfw/app -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/app/main.m -o /home/runner/work/kfw/kfw/build/app_main.o
 + OBJS+=("$o")
-+ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fuse-ld=lld -o /home/runner/work/kfw/kfw/build/Payload/kfwshell.app/kfwshell /home/runner/work/kfw/kfw/build/kfw_abi.o /home/runner/work/kfw/kfw/build/kfw_backend.o /home/runner/work/kfw/kfw/build/kfw_entry.o /home/runner/work/kfw/kfw/build/kfw_kfw.o /home/runner/work/kfw/kfw/build/kfw_klog.o /home/runner/work/kfw/kfw/build/kfw_krw.o /home/runner/work/kfw/kfw/build/kfw_kutils.o /home/runner/work/kfw/kfw/build/kfw_offs.o /home/runner/work/kfw/kfw/build/kfw_pf.o /home/runner/work/kfw/kfw/build/kfw_physrw.o /home/runner/work/kfw/kfw/build/kfw_pmap.o /home/runner/work/kfw/kfw/build/kfw_pmap_write.o /home/runner/work/kfw/kfw/build/kfw_priv.o /home/runner/work/kfw/kfw/build/kfw_process.o /home/runner/work/kfw/kfw/build/kfw_rcall.o /home/runner/work/kfw/kfw/build/kfw_rcall_img.o /home/runner/work/kfw/kfw/build/kfw_sock.o /home/runner/work/kfw/kfw/build/kfw_trie.o /home/runner/work/kfw/kfw/build/ds_ds_avail.o /home/runner/work/kfw/kfw/build/ds_ds_exploit.o /home/runner/work/kfw/kfw/build/app_AppDelegate.o /home/runner/work/kfw/kfw/build/app_Log.o /home/runner/work/kfw/kfw/build/app_LogStore.o /home/runner/work/kfw/kfw/build/app_Settings.o /home/runner/work/kfw/kfw/build/app_main.o -framework UIKit -framework Foundation -framework IOKit -framework IOSurface -Wl,-undefined,dynamic_lookup
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fuse-ld=lld -o /home/runner/work/kfw/kfw/build/Payload/kfwshell.app/kfwshell /home/runner/work/kfw/kfw/build/kfw_abi.o /home/runner/work/kfw/kfw/build/kfw_backend.o /home/runner/work/kfw/kfw/build/kfw_entry.o /home/runner/work/kfw/kfw/build/kfw_kfw.o /home/runner/work/kfw/kfw/build/kfw_klog.o /home/runner/work/kfw/kfw/build/kfw_krw.o /home/runner/work/kfw/kfw/build/kfw_kutils.o /home/runner/work/kfw/kfw/build/kfw_offs.o /home/runner/work/kfw/kfw/build/kfw_pf.o /home/runner/work/kfw/kfw/build/kfw_physrw.o /home/runner/work/kfw/kfw/build/kfw_pmap.o /home/runner/work/kfw/kfw/build/kfw_pmap_write.o /home/runner/work/kfw/kfw/build/kfw_priv.o /home/runner/work/kfw/kfw/build/kfw_process.o /home/runner/work/kfw/kfw/build/kfw_rcall.o /home/runner/work/kfw/kfw/build/kfw_rcall_img.o /home/runner/work/kfw/kfw/build/kfw_sock.o /home/runner/work/kfw/kfw/build/kfw_trie.o /home/runner/work/kfw/kfw/build/ds_ds_avail.o /home/runner/work/kfw/kfw/build/ds_ds_exploit.o /home/runner/work/kfw/kfw/build/ds_ds_logpipe.o /home/runner/work/kfw/kfw/build/app_AppDelegate.o /home/runner/work/kfw/kfw/build/app_Log.o /home/runner/work/kfw/kfw/build/app_LogStore.o /home/runner/work/kfw/kfw/build/app_Settings.o /home/runner/work/kfw/kfw/build/app_main.o -framework UIKit -framework Foundation -framework IOKit -framework IOSurface -Wl,-undefined,dynamic_lookup
 + for sym in ds_run ds_kernel_base ds_kread_buf ds_kwrite_buf kfw_start
 + grep -aq _ds_run /home/runner/work/kfw/kfw/build/Payload/kfwshell.app/kfwshell
 + for sym in ds_run ds_kernel_base ds_kread_buf ds_kwrite_buf kfw_start
@@ -174,7 +179,7 @@ SDK: /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk
 + echo '产物: /home/runner/work/kfw/kfw/out.ipa'
 产物: /home/runner/work/kfw/kfw/out.ipa
 + ls -la /home/runner/work/kfw/kfw/out.ipa
--rw-r--r-- 1 runner runner 162343 Dec  1 18:50 /home/runner/work/kfw/kfw/out.ipa
+-rw-r--r-- 1 runner runner 162863 Dec  1 18:57 /home/runner/work/kfw/kfw/out.ipa
 + '[' -f out.ipa ']'
 + mkdir -p dist
 + cp out.ipa dist/out.ipa
@@ -182,8 +187,8 @@ SDK: /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk
 + git config user.email ci@local
 + git add -f dist/out.ipa
 + git commit -m 'ci: out.ipa'
-[main cb3483c] ci: out.ipa
+[main ac7dd6b] ci: out.ipa
  1 file changed, 0 insertions(+), 0 deletions(-)
 + git push origin HEAD:main
 To https://github.com/Shangyuf/kfw
-   cbf61ed..cb3483c  HEAD -> main
+   eb663d7..ac7dd6b  HEAD -> main
