@@ -18,14 +18,15 @@ jobs:
       - name: build
         run: |
           chmod +x tools/build-linux.sh
-          { echo "pwd=$(pwd)"; SDK_ROOT=$(pwd)/sdk bash -x tools/build-linux.sh out; } > build.log 2>&1 || true
-          wc -c build.log
+          SDK_ROOT=$(pwd)/sdk bash -x tools/build-linux.sh out
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: log
           path: build.log
+          if-no-files-found: warn
       - uses: actions/upload-artifact@v4
         with:
           name: ipa
           path: "*.ipa"
+          if-no-files-found: error
