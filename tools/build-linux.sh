@@ -56,6 +56,13 @@ for sym in ds_run ds_kernel_base ds_kread_buf ds_kwrite_buf kfw_start; do
         exit 1
     fi
 done
+# availability 内建：缺了会在启动时被 dyld 直接 abort
+for sym in __isPlatformVersionAtLeast __isPlatformOrVariantPlatformVersionAtLeast; do
+    if ! grep -aq "$sym" "$BIN"; then
+        echo "缺 availability 内建: $sym" >&2
+        exit 1
+    fi
+done
 echo "符号自检通过"
 file "$BIN" || true
 
