@@ -33,7 +33,7 @@ done
 
 APP="$WORK/Payload/kfwshell.app"
 mkdir -p "$APP"
-cp -R "$ROOT/host/kfwshell/" "$APP/"
+cp -R "$ROOT"/host/kfwshell/. "$APP/"
 BIN="$APP/kfwshell"
 
 for f in "$ROOT"/app/*.m; do
