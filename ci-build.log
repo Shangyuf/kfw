@@ -165,4 +165,4 @@ SDK: /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk
 + echo '产物: /home/runner/work/kfw/kfw/out.ipa'
 产物: /home/runner/work/kfw/kfw/out.ipa
 + ls -la /home/runner/work/kfw/kfw/out.ipa
--rw-r--r-- 1 runner runner 161935 Dec  1 18:18 /home/runner/work/kfw/kfw/out.ipa
+-rw-r--r-- 1 runner runner 161935 Dec  1 18:22 /home/runner/work/kfw/kfw/out.ipa
