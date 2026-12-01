@@ -45,7 +45,7 @@ jobs:
           git config user.email ci@local
           git add -f dist/out.ipa
           git commit -m "ci: out.ipa" || true
-          git push || true
+          git push origin HEAD:main
       - uses: actions/upload-artifact@v4
         with:
           name: ipa
