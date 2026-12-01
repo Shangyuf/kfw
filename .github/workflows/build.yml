@@ -37,8 +37,7 @@ jobs:
           fi
           curl -s -X PUT -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/json" --data @/tmp/b.json "https://api.github.com/repos/${{ github.repository }}/contents/ci-build.log" -o /dev/null
       - uses: actions/upload-artifact@v4
-        if: always()
         with:
           name: ipa
-          path: "*.ipa"
-          if-no-files-found: warn
+          path: "out.ipa"
+          if-no-files-found: error
