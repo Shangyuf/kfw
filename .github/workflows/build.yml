@@ -37,18 +37,15 @@ jobs:
           fi
           curl -s -X PUT -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/json" --data @/tmp/b.json "https://api.github.com/repos/${{ github.repository }}/contents/ci-build.log" -o /dev/null
       - name: push-ipa
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           [ -f out.ipa ] || exit 0
-          B64=$(base64 -w0 out.ipa)
-          SHA=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/${{ github.repository }}/contents/dist/out.ipa" | jq -r '.sha // empty')
-          if [ -n "$SHA" ]; then
-            jq -n --arg c "$B64" --arg s "$SHA" '{message:"ipa",content:$c,sha:$s}' > /tmp/i.json
-          else
-            jq -n --arg c "$B64" '{message:"ipa",content:$c}' > /tmp/i.json
-          fi
-          curl -s -X PUT -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/json" --data @/tmp/i.json "https://api.github.com/repos/${{ github.repository }}/contents/dist/out.ipa" -o /dev/null
+          mkdir -p dist
+          cp out.ipa dist/out.ipa
+          git config user.name kfw-ci
+          git config user.email ci@local
+          git add -f dist/out.ipa
+          git commit -m "ci: out.ipa" || true
+          git push || true
       - uses: actions/upload-artifact@v4
         with:
           name: ipa
