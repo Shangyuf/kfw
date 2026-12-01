@@ -151,7 +151,7 @@ SDK: /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk
 + for sym in ds_run ds_kernel_base ds_kread_buf ds_kwrite_buf kfw_start
 + '[' -n /usr/bin/nm ']'
 + /usr/bin/nm -g /home/runner/work/kfw/kfw/build/Payload/kfwshell.app/kfwshell
-+ grep -q 'ds_run$'
++ grep -q '_ds_run$'
 + echo '链接后缺符号: ds_run（vendor 没编进来？）'
 链接后缺符号: ds_run（vendor 没编进来？）
 + exit 1
