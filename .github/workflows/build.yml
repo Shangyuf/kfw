@@ -3,15 +3,21 @@ on:
   workflow_dispatch:
 jobs:
   build:
-    runs-on: macos-14
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: deps
-        run: brew install ldid || true
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld unzip curl
+      - name: sdk
+        run: |
+          curl -sL https://github.com/theos/sdks/archive/master.zip -o s.zip
+          unzip -q s.zip -d sdk
       - name: build
         run: |
-          chmod +x tools/build.sh
-          ./tools/build.sh out
+          chmod +x tools/build-linux.sh
+          SDK_ROOT=$(pwd)/sdk ./tools/build-linux.sh out
       - uses: actions/upload-artifact@v4
         with:
           name: ipa
