@@ -179,7 +179,7 @@ SDK: /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk
 + echo '产物: /home/runner/work/kfw/kfw/out.ipa'
 产物: /home/runner/work/kfw/kfw/out.ipa
 + ls -la /home/runner/work/kfw/kfw/out.ipa
--rw-r--r-- 1 runner runner 162863 Dec  1 18:57 /home/runner/work/kfw/kfw/out.ipa
+-rw-r--r-- 1 runner runner 163047 Dec  1 19:08 /home/runner/work/kfw/kfw/out.ipa
 + '[' -f out.ipa ']'
 + mkdir -p dist
 + cp out.ipa dist/out.ipa
@@ -187,8 +187,8 @@ SDK: /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk
 + git config user.email ci@local
 + git add -f dist/out.ipa
 + git commit -m 'ci: out.ipa'
-[main ac7dd6b] ci: out.ipa
+[main 67c61cd] ci: out.ipa
  1 file changed, 0 insertions(+), 0 deletions(-)
 + git push origin HEAD:main
 To https://github.com/Shangyuf/kfw
-   eb663d7..ac7dd6b  HEAD -> main
+   56d7987..67c61cd  HEAD -> main
