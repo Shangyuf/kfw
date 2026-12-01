@@ -14,11 +14,12 @@ jobs:
         run: |
           curl -sL https://github.com/theos/sdks/archive/master.zip -o s.zip
           unzip -q s.zip -d sdk
+          ls sdk/sdks-master | head -20
       - name: build
         run: |
           chmod +x tools/build-linux.sh
-          SDK_ROOT=$(pwd)/sdk ./tools/build-linux.sh out > build.log 2>&1 || true
-          tail -40 build.log
+          { echo "pwd=$(pwd)"; SDK_ROOT=$(pwd)/sdk bash -x tools/build-linux.sh out; } > build.log 2>&1 || true
+          wc -c build.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
