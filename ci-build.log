@@ -114,7 +114,44 @@ SDK: /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk
 ++ basename /home/runner/work/kfw/kfw/kfw/vendor/ds_exploit
 + o=/home/runner/work/kfw/kfw/build/ds_ds_exploit.o
 + clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fno-objc-arc -I/home/runner/work/kfw/kfw/kfw/vendor -c /home/runner/work/kfw/kfw/kfw/vendor/ds_exploit.m -o /home/runner/work/kfw/kfw/build/ds_ds_exploit.o
-/home/runner/work/kfw/kfw/kfw/vendor/ds_exploit.m:6:10: fatal error: 'sys/fileport.h' file not found
-    6 | #include <sys/fileport.h>
-      |          ^~~~~~~~~~~~~~~~
-1 error generated.
++ OBJS+=("$o")
++ APP=/home/runner/work/kfw/kfw/build/Payload/kfwshell.app
++ mkdir -p /home/runner/work/kfw/kfw/build/Payload/kfwshell.app
++ cp -R /home/runner/work/kfw/kfw/host/kfwshell/. /home/runner/work/kfw/kfw/build/Payload/kfwshell.app/
++ BIN=/home/runner/work/kfw/kfw/build/Payload/kfwshell.app/kfwshell
++ for f in "$ROOT"/app/*.m
+++ basename /home/runner/work/kfw/kfw/app/AppDelegate
++ o=/home/runner/work/kfw/kfw/build/app_AppDelegate.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fobjc-arc -I/home/runner/work/kfw/kfw/app -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/app/AppDelegate.m -o /home/runner/work/kfw/kfw/build/app_AppDelegate.o
++ OBJS+=("$o")
++ for f in "$ROOT"/app/*.m
+++ basename /home/runner/work/kfw/kfw/app/Log
++ o=/home/runner/work/kfw/kfw/build/app_Log.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fobjc-arc -I/home/runner/work/kfw/kfw/app -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/app/Log.m -o /home/runner/work/kfw/kfw/build/app_Log.o
++ OBJS+=("$o")
++ for f in "$ROOT"/app/*.m
+++ basename /home/runner/work/kfw/kfw/app/LogStore
++ o=/home/runner/work/kfw/kfw/build/app_LogStore.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fobjc-arc -I/home/runner/work/kfw/kfw/app -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/app/LogStore.m -o /home/runner/work/kfw/kfw/build/app_LogStore.o
++ OBJS+=("$o")
++ for f in "$ROOT"/app/*.m
+++ basename /home/runner/work/kfw/kfw/app/Settings
++ o=/home/runner/work/kfw/kfw/build/app_Settings.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fobjc-arc -I/home/runner/work/kfw/kfw/app -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/app/Settings.m -o /home/runner/work/kfw/kfw/build/app_Settings.o
++ OBJS+=("$o")
++ for f in "$ROOT"/app/*.m
+++ basename /home/runner/work/kfw/kfw/app/main
++ o=/home/runner/work/kfw/kfw/build/app_main.o
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fobjc-arc -I/home/runner/work/kfw/kfw/app -I/home/runner/work/kfw/kfw/kfw/include -c /home/runner/work/kfw/kfw/app/main.m -o /home/runner/work/kfw/kfw/build/app_main.o
++ OBJS+=("$o")
++ clang -target arm64-apple-ios15.0 -isysroot /home/runner/work/kfw/kfw/sdk/sdks-master/iPhoneOS16.5.sdk -O2 -g -fblocks -Wno-everything -fuse-ld=lld -o /home/runner/work/kfw/kfw/build/Payload/kfwshell.app/kfwshell /home/runner/work/kfw/kfw/build/kfw_abi.o /home/runner/work/kfw/kfw/build/kfw_backend.o /home/runner/work/kfw/kfw/build/kfw_entry.o /home/runner/work/kfw/kfw/build/kfw_kfw.o /home/runner/work/kfw/kfw/build/kfw_klog.o /home/runner/work/kfw/kfw/build/kfw_krw.o /home/runner/work/kfw/kfw/build/kfw_kutils.o /home/runner/work/kfw/kfw/build/kfw_offs.o /home/runner/work/kfw/kfw/build/kfw_pf.o /home/runner/work/kfw/kfw/build/kfw_physrw.o /home/runner/work/kfw/kfw/build/kfw_pmap.o /home/runner/work/kfw/kfw/build/kfw_pmap_write.o /home/runner/work/kfw/kfw/build/kfw_priv.o /home/runner/work/kfw/kfw/build/kfw_process.o /home/runner/work/kfw/kfw/build/kfw_rcall.o /home/runner/work/kfw/kfw/build/kfw_rcall_img.o /home/runner/work/kfw/kfw/build/kfw_sock.o /home/runner/work/kfw/kfw/build/kfw_trie.o /home/runner/work/kfw/kfw/build/ds_ds_exploit.o /home/runner/work/kfw/kfw/build/app_AppDelegate.o /home/runner/work/kfw/kfw/build/app_Log.o /home/runner/work/kfw/kfw/build/app_LogStore.o /home/runner/work/kfw/kfw/build/app_Settings.o /home/runner/work/kfw/kfw/build/app_main.o -framework UIKit -framework Foundation -framework IOKit -framework IOSurface -Wl,-undefined,dynamic_lookup
+++ command -v llvm-nm
+++ command -v nm
++ NM=/usr/bin/nm
++ for sym in ds_run ds_kernel_base ds_kread_buf ds_kwrite_buf kfw_start
++ '[' -n /usr/bin/nm ']'
++ /usr/bin/nm -g /home/runner/work/kfw/kfw/build/Payload/kfwshell.app/kfwshell
++ grep -q 'ds_run$'
++ echo '链接后缺符号: ds_run（vendor 没编进来？）'
+链接后缺符号: ds_run（vendor 没编进来？）
++ exit 1
