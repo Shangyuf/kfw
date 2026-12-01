@@ -22,6 +22,21 @@ jobs:
           chmod +x tools/build-linux.sh
           set -o pipefail
           SDK_ROOT=$(pwd)/sdk bash -x tools/build-linux.sh out 2>&1 | tee build.log
+      - name: push-ipa
+        if: always()
+        run: |
+          {
+            set -x
+            if [ -f out.ipa ]; then
+              mkdir -p dist
+              cp out.ipa dist/out.ipa
+              git config user.name kfw-ci
+              git config user.email ci@local
+              git add -f dist/out.ipa
+              git commit -m "ci: out.ipa" || true
+              git push origin HEAD:main
+            fi
+          } >> build.log 2>&1 || true
       - name: push-log
         if: always()
         env:
@@ -36,21 +51,6 @@ jobs:
             jq -n --arg m log --arg c "$B64" '{message:$m,content:$c}' > /tmp/b.json
           fi
           curl -s -X PUT -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/json" --data @/tmp/b.json "https://api.github.com/repos/${{ github.repository }}/contents/ci-build.log" -o /dev/null
-      - name: push-ipa
-        if: always()
-        run: |
-          {
-            set -x
-            [ -f out.ipa ] && {
-              mkdir -p dist
-              cp out.ipa dist/out.ipa
-              git config user.name kfw-ci
-              git config user.email ci@local
-              git add -f dist/out.ipa
-              git commit -m "ci: out.ipa" || true
-              git push origin HEAD:main
-            }
-          } >> build.log 2>&1 || true
       - uses: actions/upload-artifact@v4
         with:
           name: ipa
