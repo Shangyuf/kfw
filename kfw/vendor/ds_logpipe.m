@@ -36,8 +36,10 @@ static void *pump(void *arg)
             if (ch == '\n' || n >= sizeof(line) - 1) {
                 line[n] = 0;
                 if (n) {
-                    NSString *s = [[NSString alloc] initWithFormat:@"[ds] %s", line];
-                    [[LogStore shared] append:s level:0];
+                    NSString *s = [[NSString alloc] initWithUTF8String:line];
+                    if (s) {
+                        [[LogStore shared] append:[@"[ds] " stringByAppendingString:s] level:0];
+                    }
                     [pool drain];
                     pool = [NSAutoreleasePool new];
                 }

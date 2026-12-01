@@ -120,7 +120,10 @@ typedef NS_ENUM(NSInteger, RowKind) {
     if (ip.section == 1 && ip.row == 0) {
         app_log(@"[*] 开始获取内核");
         dispatch_async(dispatch_get_global_queue(0, 0), ^{
-            if (kfw_start() == 0 && priv_task_for_pid()) {
+            int rc = kfw_start();
+            if (rc == -101) {
+                app_log(@"[*] 内核利用正在运行，别重复点");
+            } else if (rc == 0 && priv_task_for_pid()) {
                 self->_rooted = YES;
                 app_log(@"[+] 获取成功");
             } else {
